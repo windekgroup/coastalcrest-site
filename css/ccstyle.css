@@ -266,6 +266,9 @@ input, textarea, button, select { font: inherit; }
 }
 .modern-site .hero-content .swiper-pagination-bullet-active { background: #1fbf8f; }
 .modern-site .hero-content .slide-progress-container { z-index: 30; }
+.modern-site .hero-content { overflow: visible; min-height: 100vh; height: auto !important; }
+.modern-site .hero-content .fs-gallery-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100%; min-height: 100vh; }
+.modern-site .hero-content .hero-static-overlay { min-height: 100vh; position: relative; }
 .modern-site .hero-content:before {
 	content: '';
 	position: absolute;
@@ -384,12 +387,14 @@ input, textarea, button, select { font: inherit; }
 .hero-stats {
 	display: flex;
 	gap: 36px;
-	margin-top: 44px;
-	padding-top: 28px;
+	margin-top: 28px;
+	padding-top: 20px;
 	border-top: 1px solid rgba(255,255,255,0.16);
 	max-width: 560px;
 	opacity: 1;
 	transform: none;
+	position: relative;
+	z-index: 5;
 }
 .hero-stat { min-width: 90px; }
 .hero-stat-num {
