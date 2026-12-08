@@ -46,6 +46,10 @@
       '.content-wrap',
       '.box-item',
       '.team-box',
+      '.team-card',
+      '.team-cta-row',
+      '.services-overview',
+      '.services-cta',
       '.serv-item',
       '.contact-details-wrap',
       '.footer-inner',
@@ -95,7 +99,7 @@
   }
 
   function setupInteractiveCards() {
-    var cards = document.querySelectorAll('.team-box, .box-item');
+    var cards = document.querySelectorAll('.team-box, .team-card, .box-item');
     for (var i = 0; i < cards.length; i += 1) {
       attachTilt(cards[i]);
     }
@@ -175,5 +179,55 @@
     for (var key = 0; key < sections.length; key += 1) {
       observer.observe(sections[key]);
     }
+  }
+
+  function setupHeroCounters() {
+    var counters = document.querySelectorAll('.hero-stat-num');
+    if (!counters.length) return;
+
+    function animateCounter(el) {
+      if (el.dataset.counted) return;
+      el.dataset.counted = 'true';
+      var raw = (el.textContent || '').trim();
+      var match = raw.match(/^(\d+)(\+|%?)$/);
+      if (!match) return;
+      var target = parseInt(match[1], 10);
+      var suffix = match[2] || '';
+      var duration = 1400;
+      var start = null;
+
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(step);
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      for (var i = 0; i < counters.length; i++) animateCounter(counters[i]);
+      return;
+    }
+
+    var obs = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          animateCounter(entries[i].target);
+          obs.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.5 });
+
+    for (var j = 0; j < counters.length; j++) obs.observe(counters[j]);
+  }
+
+  // init hero counters after DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupHeroCounters);
+  } else {
+    setupHeroCounters();
   }
 })();

@@ -19,5 +19,11 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
+# IDE
+.idea/
+
+# Environment
 .env
+.env.*
+
 

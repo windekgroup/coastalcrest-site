@@ -19,7 +19,12 @@
       submitBtn.disabled = isLoading;
       submitBtn.setAttribute('aria-busy', String(isLoading));
       submitBtn.style.opacity = isLoading ? '0.6' : '';
-      submitBtn.textContent = isLoading ? 'Sending...' : 'Send Message';
+      var label = submitBtn.querySelector('span');
+      if (label) {
+        label.textContent = isLoading ? 'Sending...' : 'Send Message';
+      } else {
+        submitBtn.textContent = isLoading ? 'Sending...' : 'Send Message';
+      }
     }
 
     function showInlineError(text) {
@@ -34,29 +39,36 @@
     function clearInlineMessage() {
       if (!messageDiv) return;
       messageDiv.innerHTML = '';
+      messageDiv.className = '';
     }
 
-    function defaultLike(value) {
-      if (!value) return true;
-      var v = String(value).trim().toLowerCase();
-      return v === '' || v === 'name' || v === 'e-mail' || v === 'email' || v === 'phone' || v === 'message';
-    }
-
-    function cleanField(name) {
+    function getValue(name) {
       var field = form.elements[name];
       if (!field) return '';
-      return defaultLike(field.value) ? '' : String(field.value).trim();
+      return String(field.value || '').trim();
     }
 
-    function submitHandler(ev) {
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    form.addEventListener('submit', function (ev) {
       clearInlineMessage();
 
-      var email = cleanField('email');
-      var message = cleanField('message');
+      var name = getValue('name');
+      var email = getValue('email');
+      var phone = getValue('phone');
+      var message = getValue('message');
 
-      if (!email) {
+      if (!name) {
         ev.preventDefault();
-        showInlineError('Please enter your email.');
+        showInlineError('Please enter your full name.');
+        return;
+      }
+
+      if (!email || !isValidEmail(email)) {
+        ev.preventDefault();
+        showInlineError('Please enter a valid email address.');
         return;
       }
 
@@ -66,26 +78,12 @@
         return;
       }
 
-      form.elements['name'].value = cleanField('name');
+      form.elements['name'].value = name;
       form.elements['email'].value = email;
-      form.elements['phone'].value = cleanField('phone');
+      form.elements['phone'].value = phone;
       form.elements['message'].value = message;
 
       setButtonLoading(true);
-    }
-
-    form.addEventListener('submit', submitHandler);
-
-    ['name', 'email', 'phone', 'message'].forEach(function (name) {
-      var field = form.elements[name];
-      if (!field) return;
-
-      field.addEventListener('focus', function () {
-        var value = String(this.value || '').trim();
-        if (value === 'Name' || value === 'E-mail' || value === 'Phone' || value === 'Message') {
-          this.value = '';
-        }
-      });
     });
   });
 })();

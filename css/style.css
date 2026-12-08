@@ -847,7 +847,8 @@ nav li  a.act-link:before  , nav.asl li  a.act-scrlink:before{
 	width:100%;
 	z-index:20;
 }
-.hero-wrap h2  , .hero-wrap h2 a {
+.hero-wrap h2  , .hero-wrap h2 a,
+.hero-wrap h1  , .hero-wrap h1 a {
 	color:#fff;
 }
 .hero-wrap p {
@@ -858,7 +859,8 @@ nav li  a.act-link:before  , nav.asl li  a.act-scrlink:before{
 .swiper-slide .overlay  , .hero-content .overlay{
 	opacity:.4;
 }
-.hero-wrap h2  {
+.hero-wrap h2,
+.hero-wrap h1  {
 	float:left;
 	max-width:750px;
 	font-size:4.1em;
@@ -3170,7 +3172,7 @@ section.parallax-section  .pr-title:after {
 #contact-form {
 	max-width:750px;
 }
-#contact-form input[type="text"] , #contact-form textarea , #comment-form input[type="text"]  , #comment-form textarea{
+#contact-form input[type="text"] , #contact-form input[type="email"] , #contact-form input[type="tel"] , #contact-form textarea , #comment-form input[type="text"]  , #comment-form textarea{
 	float:left;
 	width: 100%;
 	background:#f4f4f4;
@@ -3178,7 +3180,7 @@ section.parallax-section  .pr-title:after {
 	font-size: 12px;
 	font-weight:700;
 	height:70px;
-	border-radius: none;
+	border-radius: 0;
 	position:relative;
 	z-index:20;
 	padding-left:30px;
