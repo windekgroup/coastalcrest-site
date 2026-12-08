@@ -224,12 +224,23 @@ input, textarea, button, select { font: inherit; }
 	height: 100%;
 	z-index: 20;
 	pointer-events: none;
+	display: flex;
+	align-items: center;
 }
 .hero-static-overlay .hero-wrap,
 .hero-static-overlay .hero-item,
 .hero-static-overlay a,
 .hero-static-overlay .btn {
 	pointer-events: auto;
+}
+.hero-static-overlay .hero-wrap.alt {
+	position: relative !important;
+	top: auto !important;
+	left: auto;
+	margin-top: 0 !important;
+	transform: none !important;
+	width: 100%;
+	padding: 120px 0 60px;
 }
 .modern-site .hero-content .fs-gallery-wrap,
 .modern-site .hero-content .swiper-container,
